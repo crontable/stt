@@ -75,7 +75,7 @@ function createFrameQueue({ maximumQueueBytes, onOverflow, onEnded }) {
   };
 }
 
-export function createJobEventStream({ manager, id, lastEventId, signal, heartbeatMilliseconds = SSE_HEARTBEAT_MILLISECONDS, maximumQueueBytes = MAX_SUBSCRIBER_QUEUE_BYTES }) {
+function createSubscribedStream({ subscribe, signal, heartbeatMilliseconds, maximumQueueBytes }) {
   let unsubscribe = () => {};
   let heartbeat;
   let closed = false;
@@ -117,7 +117,7 @@ export function createJobEventStream({ manager, id, lastEventId, signal, heartbe
   signal?.addEventListener('abort', onAbort, { once: true });
   try {
     // 동기 초기 알림에서 종료돼도 반환된 구독 해제 함수를 실행합니다.
-    unsubscribe = manager.subscribe(id, { lastEventId, onEvent: queue.push, onClose: stop });
+    unsubscribe = subscribe({ onEvent: queue.push, onClose: stop });
     if (closed) {
       unsubscribe();
     } else if (!finishing) {
@@ -132,4 +132,35 @@ export function createJobEventStream({ manager, id, lastEventId, signal, heartbe
     stop('error');
     throw error;
   }
+}
+
+export function createJobEventStream({
+  manager,
+  id,
+  lastEventId,
+  signal,
+  heartbeatMilliseconds = SSE_HEARTBEAT_MILLISECONDS,
+  maximumQueueBytes = MAX_SUBSCRIBER_QUEUE_BYTES,
+}) {
+  return createSubscribedStream({
+    subscribe: (handlers) => manager.subscribe(id, { lastEventId, ...handlers }),
+    signal,
+    heartbeatMilliseconds,
+    maximumQueueBytes,
+  });
+}
+
+export function createQueueEventStream({
+  manager,
+  signal,
+  heartbeatMilliseconds = SSE_HEARTBEAT_MILLISECONDS,
+  maximumQueueBytes = MAX_SUBSCRIBER_QUEUE_BYTES,
+}) {
+  // 큐 구독은 되돌아볼 과거 상태가 없으므로 마지막 이벤트 식별자를 사용하지 않습니다.
+  return createSubscribedStream({
+    subscribe: (handlers) => manager.subscribeQueue(handlers),
+    signal,
+    heartbeatMilliseconds,
+    maximumQueueBytes,
+  });
 }

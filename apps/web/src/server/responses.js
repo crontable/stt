@@ -4,7 +4,7 @@ const ERROR_MESSAGES = {
   STT_INVALID_BODY: '파일 내용을 바이너리 형식으로 보내 주세요.',
   STT_EMPTY_UPLOAD: '내용이 없는 파일은 전사할 수 없습니다.',
   STT_UPLOAD_TOO_LARGE: '파일 크기가 512MiB 상한을 넘었습니다.',
-  STT_WEB_BUSY: '다른 웹 작업이 진행 중입니다. 작업이 끝난 뒤 다시 시작해 주세요.',
+  STT_QUEUE_FULL: '대기열이 가득 찼습니다. 처리 중인 작업이 끝난 뒤 다시 올려 주세요.',
   STT_WEB_SHUTTING_DOWN: '서버가 종료 중입니다. 서버를 다시 실행한 뒤 이용해 주세요.',
   STT_INVALID_ID: '작업 식별자의 형식이 올바르지 않습니다.',
   STT_JOB_NOT_FOUND: '작업을 찾을 수 없습니다. 서버가 재시작되면 이전 작업은 조회할 수 없습니다.',

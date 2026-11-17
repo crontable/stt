@@ -17,6 +17,8 @@ export function getJobManager() {
       assetsDir: path.join(workspaceRoot, 'assets/web-jobs'),
       outputDir: path.join(workspaceRoot, 'output/web-jobs'),
       runner: runTranscription,
+      // 모델 하나가 작업마다 메모리를 상주시키므로 실측 전에는 한 건씩 처리합니다.
+      concurrency: process.env.STT_WEB_CONCURRENCY,
     });
     Object.defineProperty(globalThis, MANAGER_KEY, { value: manager });
   }

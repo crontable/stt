@@ -1,7 +1,8 @@
 import { channel } from 'node:diagnostics_channel';
 
 const REQUEST_START_CHANNEL = channel('http.server.request.start');
-const EVENTS_PATH = /^\/api\/transcriptions\/[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}\/events(?:\?.*)?$/iu;
+// 작업 하나의 구독과 큐 전체 구독을 모두 추적하므로 식별자 구간을 선택 항목으로 둡니다.
+const EVENTS_PATH = /^\/api\/transcriptions\/(?:[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}\/)?events(?:\?.*)?$/iu;
 
 export function createEventResponseTracker({ requestChannel = REQUEST_START_CHANNEL } = {}) {
   const responses = new Map();

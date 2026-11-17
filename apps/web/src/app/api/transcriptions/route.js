@@ -5,6 +5,14 @@ import { getJobManager } from '../../../server/transcription-jobs.js';
 
 export const runtime = 'nodejs';
 
+export async function GET() {
+  try {
+    return jsonResponse(getJobManager().list());
+  } catch (error) {
+    return errorResponse(error);
+  }
+}
+
 export async function POST(request) {
   try {
     const manager = getJobManager();
