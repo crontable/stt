@@ -66,7 +66,7 @@ export default function ResultPanel({ job, text, finalReady, resultError, reset 
         </form>
       <div className="result-footer">
         <p>결과를 다른 프로그램에 전달할 수 있습니다.</p>
-        {job.status === 'succeeded' && !job.cleanupRequired && <button className="text-button" type="button" onClick={reset}>다음 파일 선택</button>}
+        {job.status === 'succeeded' && !job.cleanupRequired && <button className="text-button" type="button" onClick={reset}>작업 닫기</button>}
       </div>
     </section>
   );

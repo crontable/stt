@@ -34,7 +34,7 @@ function JobPlaceholder({ jobId, lookupError, retry, reset }) {
       <h2 id="job-heading">작업 조회</h2>
       {lookupError ? <LookupError message={lookupError} retry={retry} /> : <p role="status">기존 작업의 상태를 불러오고 있습니다.</p>}
       <p className="job-id">작업 번호 {jobId}</p>
-      {lookupError && <button className="text-button" type="button" onClick={reset}>새 파일 선택으로 돌아가기</button>}
+      {lookupError && <button className="text-button" type="button" onClick={reset}>작업 닫기</button>}
     </section>
   );
 }
@@ -43,7 +43,7 @@ function jobPresentation(job, cancelRequested) {
   const active = ['accepted', 'running'].includes(job.status);
   const label = job.cleanupRequired ? '정리 확인 필요' : STATUS_LABELS[job.status];
   const message = job.cleanupRequired
-    ? '작업 자원을 모두 정리하지 못했습니다. 운영자가 아래 오류에 따라 서버 상태를 확인할 때까지 새 작업을 시작할 수 없습니다.'
+    ? '작업 자원을 모두 정리하지 못했습니다. 운영자가 아래 오류에 따라 서버 상태를 확인할 때까지 새 전사를 시작하지 않습니다. 접수한 작업은 대기열에 남습니다.'
     : STAGE_LABELS[active ? job.stage : ''] ?? TERMINAL_MESSAGES[job.status];
   if (active && cancelRequested) {
     return { active, label: '취소 정리 중', message: '취소를 접수했습니다. 프로세스와 파일 정리가 끝날 때까지 기다려 주세요.' };
@@ -65,7 +65,7 @@ function JobActions({ job, active, cancelling, cancelRequested, cancel, reset })
   if (job.cleanupRequired || job.status === 'succeeded') {
     return null;
   }
-  return <button className="button secondary" type="button" onClick={reset}>다른 파일 선택</button>;
+  return <button className="button secondary" type="button" onClick={reset}>작업 닫기</button>;
 }
 
 export default function JobPanel({ job, jobId, lookupError, notice, cancelling, cancelRequested, cancel, retry, reset }) {

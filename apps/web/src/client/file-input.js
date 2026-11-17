@@ -16,6 +16,13 @@ export function fileError(file) {
   return rules.find(({ violated }) => violated)?.message ?? null;
 }
 
+export function mergeFiles(current, added) {
+  // 같은 파일을 다시 선택해도 목록이 늘어나지 않도록 이름·크기·수정 시각으로 구분합니다.
+  const identity = (file) => `${file.name}\u0000${file.size}\u0000${file.lastModified}`;
+  const existing = new Set(current.map(identity));
+  return [...current, ...added.filter((file) => !existing.has(identity(file)))];
+}
+
 export function formatFileSize(size) {
   const unit = size >= 1024 * 1024 ? { divisor: 1024 * 1024, name: 'MiB' } : { divisor: 1024, name: 'KiB' };
   const value = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 }).format(size / unit.divisor);
